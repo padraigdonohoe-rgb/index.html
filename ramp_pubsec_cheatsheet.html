@@ -1,0 +1,591 @@
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary);background:transparent;font-size:14px;line-height:1.6}
+.tabs{display:flex;gap:4px;padding:1rem 1rem 0;border-bottom:0.5px solid var(--color-border-tertiary);position:sticky;top:0;background:var(--color-background-primary);z-index:10}
+.tab{padding:8px 16px;border:0.5px solid var(--color-border-tertiary);border-bottom:none;border-radius:6px 6px 0 0;cursor:pointer;font-size:13px;background:var(--color-background-secondary);color:var(--color-text-secondary);transition:all .15s}
+.tab.active{background:var(--color-background-primary);color:var(--color-text-primary);font-weight:500;border-color:var(--color-border-secondary)}
+.section{display:none;padding:1.25rem 1rem}
+.section.active{display:block}
+h1{font-size:18px;font-weight:500;margin-bottom:4px}
+h2{font-size:15px;font-weight:500;margin:1.25rem 0 .5rem;color:var(--color-text-primary)}
+h3{font-size:13px;font-weight:500;margin:.75rem 0 .3rem;color:var(--color-text-primary)}
+p,li{font-size:13px;color:var(--color-text-secondary);line-height:1.65}
+.subtitle{font-size:13px;color:var(--color-text-secondary);margin-bottom:1.25rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:14px 16px}
+.card-title{font-size:13px;font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-blue{background:#E6F1FB;color:#0C447C}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-amber{background:#FAEEDA;color:#633806}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.badge-coral{background:#FAECE7;color:#712B13}
+.badge-green{background:#EAF3DE;color:#27500A}
+.badge-gray{background:#F1EFE8;color:#444441}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.pill{font-size:11px;padding:2px 8px;border-radius:12px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);background:var(--color-background-secondary)}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:1rem 0}
+.pain{display:flex;gap:8px;margin-bottom:6px;align-items:flex-start}
+.pain-dot{width:6px;height:6px;border-radius:50%;background:#D85A30;flex-shrink:0;margin-top:5px}
+.solve{display:flex;gap:8px;margin-bottom:6px;align-items:flex-start}
+.solve-dot{width:6px;height:6px;border-radius:50%;background:#1D9E75;flex-shrink:0;margin-top:5px}
+.quote{border-left:3px solid #B5D4F4;padding:8px 12px;margin:10px 0;font-size:12px;color:var(--color-text-secondary);font-style:italic}
+.vert-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.vert-header{padding:12px 16px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px}
+.vert-body{padding:14px 16px}
+.vert-rank{width:22px;height:22px;border-radius:50%;background:#E6F1FB;color:#0C447C;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-tertiary);margin-bottom:4px}
+.product-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:5px;margin:2px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);background:var(--color-background-secondary)}
+.title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.warn{background:#FAEEDA;border:0.5px solid #EF9F27;border-radius:6px;padding:8px 12px;font-size:12px;color:#633806;margin-bottom:12px}
+
+/* Prompts tab */
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:1.5rem}
+.scenario-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:14px 16px;cursor:pointer;transition:border-color .15s}
+.scenario-card:hover{border-color:var(--color-border-secondary)}
+.scenario-card.selected{border-color:#378ADD;border-width:1.5px}
+.scenario-icon{font-size:20px;margin-bottom:6px}
+.scenario-title{font-size:13px;font-weight:500;margin-bottom:3px}
+.scenario-desc{font-size:12px;color:var(--color-text-secondary)}
+.prompt-area{display:none}
+.prompt-area.active{display:block}
+.prompt-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.prompt-title{font-size:14px;font-weight:500}
+.copy-btn{font-size:11px;padding:4px 12px;border:0.5px solid var(--color-border-secondary);border-radius:5px;cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary)}
+.copy-btn:hover{background:var(--color-background-secondary)}
+.prompt-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:8px;padding:14px 16px;font-size:12.5px;color:var(--color-text-secondary);white-space:pre-wrap;font-family:inherit;line-height:1.7}
+.field{color:#185FA5;font-weight:500;background:#E6F1FB;padding:1px 5px;border-radius:3px;font-style:normal}
+.back-btn{font-size:12px;color:var(--color-text-secondary);cursor:pointer;margin-bottom:12px;display:inline-flex;align-items:center;gap:4px;padding:4px 0}
+.back-btn:hover{color:var(--color-text-primary)}
+.context-note{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:8px 12px;font-size:12px;color:var(--color-text-secondary);margin-bottom:12px}
+</style>
+
+<div class="tabs">
+  <div class="tab active" onclick="show('cheat')">Quick Cheat Sheet</div>
+  <div class="tab" onclick="show('verticals')">Deep Vertical Dives</div>
+  <div class="tab" onclick="show('prompts')">Copy Prompts</div>
+</div>
+
+<div id="cheat" class="section active">
+  <h1>Ramp Public Sector — Quick Reference</h1>
+  <p class="subtitle">Titles, verticals, products, and what resonates. Built for fast call prep.</p>
+  <div class="warn">No procurement module for pub sec — avoid procurement/purchasing manager titles in outreach.</div>
+
+  <h2>Products in Scope for Public Sector</h2>
+  <div class="grid3" style="margin-bottom:1.25rem">
+    <div class="card"><div class="card-title"><span class="badge badge-blue">Cards</span></div><p>Smart P-cards / corporate cards with real-time controls, MCC restrictions, spend limits, virtual cards, auto-lock on policy violations</p></div>
+    <div class="card"><div class="card-title"><span class="badge badge-teal">Expense Mgmt</span></div><p>Receipt auto-capture (SMS/app/email), AI matching, policy agents auto-approve compliant spend, 15-sec submission, ERP sync</p></div>
+    <div class="card"><div class="card-title"><span class="badge badge-purple">Bill Pay / AP</span></div><p>Invoice intake via OCR, PO matching, approval workflows, pay via ACH/check/card, real-time ERP sync, fraud detection</p></div>
+    <div class="card"><div class="card-title"><span class="badge badge-amber">Accounting Auto.</span></div><p>AI coding, real-time ERP sync (NetSuite, Intacct, QBO, Xero, Dynamics, Acumatica), eliminates manual reconciliation, faster close</p></div>
+    <div class="card"><div class="card-title"><span class="badge badge-coral">Intelligence / Reporting</span></div><p>Real-time spend visibility by fund/dept/cost center, natural language data queries, anomaly detection, budget vs actual</p></div>
+    <div class="card"><div class="card-title"><span class="badge badge-green">Compliance Infra</span></div><p>FedRAMP Ready, GovRAMP Ready, TX-RAMP, US-only data residency, automated statutory rule enforcement (small biz quotas, vendor caps)</p></div>
+  </div>
+
+  <hr class="divider">
+  <h2>Title Cheat Cards</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="title-row"><div class="card-title">CFO</div><span class="badge badge-blue">Executive Sponsor</span></div>
+      <div class="tag-row"><span class="pill">strategic visibility</span><span class="pill">audit risk</span><span class="pill">budget control</span><span class="pill">stewardship</span></div>
+      <div class="label" style="margin-top:8px">cares about</div>
+      <p>Accountability to board/council/trustees. Public perception of financial mismanagement. Real-time visibility across all funds. Reducing audit findings and headline risk. Doing more with flat budgets.</p>
+      <div class="label" style="margin-top:8px">lead with</div>
+      <div class="tag-row"><span class="product-tag">Intelligence/Reporting</span><span class="product-tag">Compliance Infra</span><span class="product-tag">Cards (controls)</span></div>
+      <div class="quote">"80% of the $94M saved came from automated controls that blocked spend before it became an auditor's finding."</div>
+    </div>
+    <div class="card">
+      <div class="title-row"><div class="card-title">Finance Director</div><span class="badge badge-purple">Decision Maker</span></div>
+      <div class="tag-row"><span class="pill">team efficiency</span><span class="pill">policy enforcement</span><span class="pill">month-end close</span><span class="pill">fund tracking</span></div>
+      <div class="label" style="margin-top:8px">cares about</div>
+      <p>Running a lean team without burning them out. Closing the books on time. Staying ahead of auditors. Real-time fund/grant visibility. Stopping manual chasing of receipts and approvals.</p>
+      <div class="label" style="margin-top:8px">lead with</div>
+      <div class="tag-row"><span class="product-tag">Expense Mgmt</span><span class="product-tag">Cards</span><span class="product-tag">Accounting Auto.</span><span class="product-tag">Reporting</span></div>
+      <div class="quote">"City of Ketchum's 4-person finance team reclaimed 100+ hours/month. Reconciliation dropped 90%."</div>
+    </div>
+    <div class="card">
+      <div class="title-row"><div class="card-title">Director of Accounting</div><span class="badge badge-teal">Process Owner</span></div>
+      <div class="tag-row"><span class="pill">reconciliation</span><span class="pill">ERP sync</span><span class="pill">coding accuracy</span><span class="pill">audit prep</span></div>
+      <div class="label" style="margin-top:8px">cares about</div>
+      <p>Month-end reconciliation being a nightmare. Employees not coding transactions correctly. Receipt chasing. Audit prep taking days/weeks. ERP integrations that actually work. Fewer manual journal entries.</p>
+      <div class="label" style="margin-top:8px">lead with</div>
+      <div class="tag-row"><span class="product-tag">Accounting Auto.</span><span class="product-tag">Expense Mgmt</span><span class="product-tag">Bill Pay / AP</span></div>
+      <div class="quote">"Monthly reconciliation: 3–4 hours → 15 minutes. Audit prep: days → hours."</div>
+    </div>
+    <div class="card">
+      <div class="title-row"><div class="card-title">Controller / Asst. Controller</div><span class="badge badge-amber">Day-to-Day Owner</span></div>
+      <div class="tag-row"><span class="pill">internal controls</span><span class="pill">AP workflow</span><span class="pill">approval chains</span><span class="pill">compliance</span></div>
+      <div class="label" style="margin-top:8px">cares about</div>
+      <p>Every transaction having a paper trail. Approval chains that hold up to audit. Catching split transactions and threshold circumvention. Invoice processing without data entry. Stopping duplicate and fraudulent payments.</p>
+      <div class="label" style="margin-top:8px">lead with</div>
+      <div class="tag-row"><span class="product-tag">Bill Pay / AP</span><span class="product-tag">Cards (controls)</span><span class="product-tag">Compliance Infra</span></div>
+      <div class="quote">"Ramp gave us true transaction-level granularity — I can audit thousands of transactions in record time."</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h2>Vertical Quick Reference</h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title"><span class="badge badge-blue">#1</span> Universities / Higher Ed</div>
+      <div class="tag-row"><span class="pill">decentralized spend</span><span class="pill">grant compliance</span><span class="pill">p-card program</span><span class="pill">faculty/researcher cards</span></div>
+      <p>Massive card programs across departments, schools, and research. Compliance with grant restrictions. Finance team buried in receipt reconciliation. Strong audit exposure.</p>
+      <div class="label" style="margin-top:8px">top products</div>
+      <div class="tag-row"><span class="product-tag">Cards</span><span class="product-tag">Expense Mgmt</span><span class="product-tag">Accounting Auto.</span><span class="product-tag">Intelligence</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-teal">#2</span> City / County Government</div>
+      <div class="tag-row"><span class="pill">taxpayer scrutiny</span><span class="pill">audit findings</span><span class="pill">fund accounting</span><span class="pill">lean teams</span></div>
+      <p>Small finance teams, huge compliance burden. P-card misuse is a public record risk. Multiple funds/depts to track. Need visibility before spend happens, not after.</p>
+      <div class="label" style="margin-top:8px">top products</div>
+      <div class="tag-row"><span class="product-tag">Cards</span><span class="product-tag">Compliance Infra</span><span class="product-tag">Reporting</span><span class="product-tag">Expense Mgmt</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-purple">#3</span> Private / Charter / Independent Schools</div>
+      <div class="tag-row"><span class="pill">board oversight</span><span class="pill">lean admin</span><span class="pill">multi-campus growth</span><span class="pill">mission-driven</span></div>
+      <p>Growing organizations, thin admin teams. Board wants visibility. Staff time spent on expense reports instead of students. AP often paper-based.</p>
+      <div class="label" style="margin-top:8px">top products</div>
+      <div class="tag-row"><span class="product-tag">Expense Mgmt</span><span class="product-tag">Bill Pay / AP</span><span class="product-tag">Cards</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-coral">#4</span> Public Health / University Medical</div>
+      <div class="tag-row"><span class="pill">research spend</span><span class="pill">grant tracking</span><span class="pill">compliance-heavy</span><span class="pill">high card volume</span></div>
+      <p>Complex grant and fund structures. High card spend across clinical and research teams. Strong need for coding accuracy. Audit-ready documentation is non-negotiable.</p>
+      <div class="label" style="margin-top:8px">top products</div>
+      <div class="tag-row"><span class="product-tag">Cards</span><span class="product-tag">Accounting Auto.</span><span class="product-tag">Compliance Infra</span><span class="product-tag">Bill Pay</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-amber">#5</span> City Subdivisions (Housing / Dev Auth.)</div>
+      <div class="tag-row"><span class="pill">federal funding</span><span class="pill">HUD compliance</span><span class="pill">vendor payments</span><span class="pill">small teams</span></div>
+      <p>Federal funding with strict spend rules. Small teams managing complex vendor/contractor AP. Need to track spend by program/project. Audit documentation critical.</p>
+      <div class="label" style="margin-top:8px">top products</div>
+      <div class="tag-row"><span class="product-tag">Bill Pay / AP</span><span class="product-tag">Cards</span><span class="product-tag">Compliance Infra</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="badge badge-gray">#6</span> K–12 (Individual School Level)</div>
+      <div class="tag-row"><span class="pill">school-level budget</span><span class="pill">p-card program</span><span class="pill">activity funds</span></div>
+      <p>Decision at individual school level, not district. Principal or business manager controls p-cards. Manual, no upward visibility. Budget runs out of spreadsheets.</p>
+      <div class="label" style="margin-top:8px">top products</div>
+      <div class="tag-row"><span class="product-tag">Cards</span><span class="product-tag">Expense Mgmt</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="verticals" class="section">
+  <h1>Deep Vertical Playbook</h1>
+  <p class="subtitle">Pains, day-to-day reality, title breakdown, and how Ramp solves — per vertical.</p>
+
+  <div class="vert-card">
+    <div class="vert-header">
+      <div class="vert-rank">1</div>
+      <div><div style="font-size:14px;font-weight:500">Universities / Higher Education</div><div style="font-size:12px;color:var(--color-text-secondary)">Highest priority. Large card programs, research complexity, strong audit exposure.</div></div>
+      <span class="badge badge-blue" style="margin-left:auto;white-space:nowrap">Top Target</span>
+    </div>
+    <div class="vert-body">
+      <div class="two-col">
+        <div>
+          <div class="label">Environment & day-to-day reality</div>
+          <p style="margin-bottom:8px">Universities run massive, decentralized card programs — faculty, researchers, athletics, student activities, and administrators all carry cards. Finance sits in a central office trying to enforce policy across hundreds of cardholders in dozens of departments with radically different spending patterns.</p>
+          <p>Month-end is a war. Controllers are chasing faculty for receipts. Coders are manually mapping every transaction to the right fund, grant, or department. Researchers code to the wrong grant. Someone splits a transaction to get under threshold. Auditors flag it six months later and the finance team has to reconstruct the paper trail from memory.</p>
+          <h3>Key themes to probe</h3>
+          <div class="pain"><div class="pain-dot"></div><p>How decentralized is your card program? How many cardholders?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>How do you handle grant-restricted spend — does correct coding happen at purchase or after?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>How long does month-end close take your team today?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>What does your internal or external auditor say about your p-card program?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>Athletics departments: staff travel, recruitment, uniform purchases — huge card volume, poor receipt capture.</p></div>
+        </div>
+        <div>
+          <div class="label">Titles you'll see & what they care about</div>
+          <h3>CFO / VP of Finance</h3>
+          <p>Answerable to the Board of Trustees and/or the university president. Terrified of a public audit finding, a headline about p-card misuse, or a grant clawback. Wants proof that every dollar is tracked and defensible.</p>
+          <div class="tag-row"><span class="product-tag">Intelligence/Reporting</span><span class="product-tag">Compliance Infra</span><span class="product-tag">Cards</span></div>
+          <h3>Finance Director / Dir. of Accounting</h3>
+          <p>Running the day-to-day. Wants their team to stop drowning in reconciliation. Cares about the ERP (often Banner, Workday, or Ellucian) syncing cleanly. Wants month-end close to be survivable.</p>
+          <div class="tag-row"><span class="product-tag">Accounting Auto.</span><span class="product-tag">Expense Mgmt</span><span class="product-tag">Cards</span></div>
+          <h3>Controller / Asst. Controller</h3>
+          <p>Owns the internal controls. Intimately familiar with the audit report. Wants to enforce policy at point-of-sale, not retroactively. Needs approval chains that hold up and documentation that's always there.</p>
+          <div class="tag-row"><span class="product-tag">Cards</span><span class="product-tag">Bill Pay / AP</span><span class="product-tag">Compliance Infra</span></div>
+          <div class="label" style="margin-top:12px">how Ramp solves</div>
+          <div class="solve"><div class="solve-dot"></div><p>Cards enforce policy at swipe — wrong merchant blocked, wrong category flagged, split transactions surfaced.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>Receipts captured via SMS or app the moment of purchase. No more chasing faculty 30 days later.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>AI pre-codes to the correct fund/grant/department based on cardholder + vendor patterns.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>Real-time visibility means the Controller sees committed spend across every department the moment it happens.</p></div>
+          <div class="quote">University of Tennessee Athletics: "When our teams need something, they usually need it right away. The more time we can save doing those tedious tasks, the more time we can dedicate to supporting our student-athletes."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vert-card">
+    <div class="vert-header">
+      <div class="vert-rank">2</div>
+      <div><div style="font-size:14px;font-weight:500">City / County Government</div><div style="font-size:12px;color:var(--color-text-secondary)">Lean teams, maximum scrutiny. P-card misuse is a public record headline risk.</div></div>
+      <span class="badge badge-teal" style="margin-left:auto">Strong Priority</span>
+    </div>
+    <div class="vert-body">
+      <div class="two-col">
+        <div>
+          <div class="label">Environment & day-to-day reality</div>
+          <p style="margin-bottom:8px">City and county finance teams are small — often 2–5 people — managing a p-card program across dozens of departments (public works, fire, parks, police, admin). Every dollar is a public record. A questionable transaction can become a front-page story or a council resolution.</p>
+          <p>Current state: controls happen after the fact. The finance manager reviews transactions two weeks post-cycle, receipts are missing, approvals were verbal, and now someone has to call five department heads to reconstruct what happened before the auditor arrives.</p>
+          <h3>Key themes to probe</h3>
+          <div class="pain"><div class="pain-dot"></div><p>How are you managing your p-card program today? What platform?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>Have you had audit findings related to purchasing cards or AP?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>How do you track spend against budget across departments in real time?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>When something goes wrong, how long does it take to find out?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>How long does audit prep take your team?</p></div>
+        </div>
+        <div>
+          <div class="label">Titles you'll see & what they care about</div>
+          <h3>CFO / Finance Director</h3>
+          <p>Accountable to city manager, mayor, and council. Wants zero audit surprises. Primary concern is that every dollar can be explained and defended. Motivated by the ability to do more mission work with flat or shrinking staff.</p>
+          <div class="tag-row"><span class="product-tag">Intelligence/Reporting</span><span class="product-tag">Compliance Infra</span><span class="product-tag">Cards</span></div>
+          <h3>Controller / Director of Accounting</h3>
+          <p>Owns reconciliation and month-end close. Needs real-time committed vs actual visibility across multiple funds (general fund, capital, grant funds). Wants the AP workflow off spreadsheets.</p>
+          <div class="tag-row"><span class="product-tag">Accounting Auto.</span><span class="product-tag">Bill Pay / AP</span><span class="product-tag">Cards</span></div>
+          <div class="label" style="margin-top:12px">how Ramp solves</div>
+          <div class="solve"><div class="solve-dot"></div><p>Every transaction flagged, documented, and audit-trailed at the moment it happens — not reconstructed weeks later.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>Departments see their own budget in real time. No more surprise overruns at month end.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>Statutory spend rules (small biz quotas, vendor caps) enforced automatically — no manual tracking.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>FedRAMP Ready, GovRAMP Ready, US-only data residency — passes IT security review.</p></div>
+          <div class="quote">City of Mount Vernon: "There was no easy way to see 'Did the supervisor sign off?' Now it's all proactive."</div>
+          <div class="quote">City of Ketchum: "Ramp has given our team back over 100 hours per month. Now we can focus on what matters — serving our community."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vert-card">
+    <div class="vert-header">
+      <div class="vert-rank">3</div>
+      <div><div style="font-size:14px;font-weight:500">Private / Charter / Independent Schools</div><div style="font-size:12px;color:var(--color-text-secondary)">Lean admin, board oversight, growing multi-campus complexity.</div></div>
+      <span class="badge badge-purple" style="margin-left:auto">Good Priority</span>
+    </div>
+    <div class="vert-body">
+      <div class="two-col">
+        <div>
+          <div class="label">Environment & day-to-day reality</div>
+          <p style="margin-bottom:8px">Charter and independent schools operate with mission-driven cultures and extremely lean back-office teams. A business manager or CFO may be running finance solo or with one direct report while managing cards, AP, payroll coordination, and board reporting.</p>
+          <p>Growth creates real pain: a network that opens campus #3 suddenly has three separate card programs, three AP workflows, three sets of vendor relationships — and one overwhelmed finance lead trying to tie it together in QuickBooks.</p>
+          <h3>Key themes to probe</h3>
+          <div class="pain"><div class="pain-dot"></div><p>How many campuses are you managing today and what's the growth plan?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>How does your team handle expense reporting and AP today?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>What does your board reporting process look like?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>What does a typical month-end close look like for your team?</p></div>
+        </div>
+        <div>
+          <div class="label">Titles you'll see & what they care about</div>
+          <h3>CFO / VP of Finance</h3>
+          <p>Answerable to the board. Wants clean, fast reporting. Cares about donor confidence and mission delivery. Often grew the school from small — deeply knows the pain of manual processes.</p>
+          <div class="tag-row"><span class="product-tag">Intelligence/Reporting</span><span class="product-tag">Cards</span><span class="product-tag">Bill Pay / AP</span></div>
+          <h3>Controller / Dir. of Accounting / Business Manager</h3>
+          <p>Often the sole finance operator. Doing everything from AP to expense review. Needs efficiency above all. The platform has to be easy enough for non-finance staff without hand-holding.</p>
+          <div class="tag-row"><span class="product-tag">Expense Mgmt</span><span class="product-tag">Bill Pay / AP</span><span class="product-tag">Accounting Auto.</span></div>
+          <div class="label" style="margin-top:12px">how Ramp solves</div>
+          <div class="solve"><div class="solve-dot"></div><p>One platform across all campuses — cards, expenses, AP — instead of separate systems per school.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>Staff submit expenses in 15 seconds from their phone. Finance stops chasing receipts.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>AP auto-codes and routes for approval — no manual data entry, no paper invoices.</p></div>
+          <div class="quote">KIPP Nashville: "Ramp helped us shift staff time away from invoice processing toward student-facing work."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vert-card">
+    <div class="vert-header">
+      <div class="vert-rank">4</div>
+      <div><div style="font-size:14px;font-weight:500">Public Health / University Medical Centers</div><div style="font-size:12px;color:var(--color-text-secondary)">Complex grant structures, high card volume, non-negotiable audit documentation.</div></div>
+      <span class="badge badge-coral" style="margin-left:auto">Strong Fit</span>
+    </div>
+    <div class="vert-body">
+      <div class="two-col">
+        <div>
+          <div class="label">Environment & day-to-day reality</div>
+          <p style="margin-bottom:8px">University medical centers sit at the intersection of clinical operations, research compliance, and public accountability. Card programs are large: clinicians, lab researchers, administrative staff all have cards with very different spending patterns and funding sources.</p>
+          <p>Grant compliance is critical — NIH, CDC, and state grants have strict allowability rules. A supply purchase coded to the wrong grant can trigger a clawback. Finance teams spend enormous time on fund accounting and documentation to satisfy federal grant requirements.</p>
+          <h3>Key themes to probe</h3>
+          <div class="pain"><div class="pain-dot"></div><p>How do you ensure grant-restricted purchases are coded correctly at time of purchase?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>How does your team handle documentation for federal grant audits?</p></div>
+          <div class="pain"><div class="pain-dot"></div><p>What does your current p-card program look like — how many cardholders?</p></div>
+        </div>
+        <div>
+          <div class="label">Titles you'll see & what they care about</div>
+          <h3>CFO / VP of Finance</h3>
+          <p>Grant compliance and audit readiness are existential. One improper payment flagged by a federal auditor is a significant issue. Cares about real-time fund visibility and proving every dollar was spent appropriately.</p>
+          <div class="tag-row"><span class="product-tag">Compliance Infra</span><span class="product-tag">Intelligence/Reporting</span><span class="product-tag">Cards</span></div>
+          <h3>Controller / Director of Accounting</h3>
+          <p>Owns the fund accounting complexity. Needs every transaction to hit the right fund, program, and object code automatically. Month-end close with multiple grant funds is brutal without automation.</p>
+          <div class="tag-row"><span class="product-tag">Accounting Auto.</span><span class="product-tag">Expense Mgmt</span><span class="product-tag">Cards</span></div>
+          <div class="label" style="margin-top:12px">how Ramp solves</div>
+          <div class="solve"><div class="solve-dot"></div><p>Cards pre-coded to the right grant/fund at issuance — researchers can't accidentally charge to the wrong project.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>Every transaction has a complete audit trail — policy check, approval, receipt, timestamp. Grant audit ready at all times.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>AI coding auto-maps spend to fund structure. Finance reviews only exceptions.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vert-card">
+    <div class="vert-header">
+      <div class="vert-rank">5</div>
+      <div><div style="font-size:14px;font-weight:500">City Subdivisions — Housing / Development Authorities</div><div style="font-size:12px;color:var(--color-text-secondary)">Federal funding, vendor-heavy AP, HUD compliance, tiny teams.</div></div>
+      <span class="badge badge-amber" style="margin-left:auto">Niche / Good Fit</span>
+    </div>
+    <div class="vert-body">
+      <div class="two-col">
+        <div>
+          <div class="label">Environment & day-to-day reality</div>
+          <p style="margin-bottom:8px">Housing authorities and development commissions are often small organizations (5–20 staff) managing significant federal funding (HUD, CDBG, HOME). Their finance team — often a single finance director and a bookkeeper — tracks spend across multiple federal programs with strict allowability rules.</p>
+          <p>AP is painful: lots of vendor and contractor payments, often still by check. PO matching is manual. Federal draw-down requests require documentation that's time-consuming to compile. Vendor fraud and duplicate payments are a real risk.</p>
+        </div>
+        <div>
+          <div class="label">Titles & how Ramp solves</div>
+          <h3>Finance Director / CFO</h3>
+          <p>Needs to prove every dollar to HUD. Wants AP automated and documented. Needs program-level spend tracking. Often personally handling much of the AP and card admin themselves.</p>
+          <div class="tag-row"><span class="product-tag">Bill Pay / AP</span><span class="product-tag">Compliance Infra</span><span class="product-tag">Reporting</span></div>
+          <h3>Controller / Accounting Manager</h3>
+          <p>Processing vendor/contractor invoices manually. Needs PO matching and fraud detection. Wants a clean audit trail for every payment without building it by hand.</p>
+          <div class="tag-row"><span class="product-tag">Bill Pay / AP</span><span class="product-tag">Cards</span><span class="product-tag">Accounting Auto.</span></div>
+          <div class="solve"><div class="solve-dot"></div><p>AP agents flag duplicate invoices and suspicious vendors before payment — critical for federal fund protection.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>Program-level spend tracking gives CFO real-time visibility for federal draw-down documentation.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>ACH and card payment modernization replaces slow check runs and manual AP.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vert-card">
+    <div class="vert-header">
+      <div class="vert-rank">6</div>
+      <div><div style="font-size:14px;font-weight:500">K–12 — Individual School Level</div><div style="font-size:12px;color:var(--color-text-secondary)">School-controlled p-cards and activity funds. District doesn't run this.</div></div>
+      <span class="badge badge-gray" style="margin-left:auto">Situational</span>
+    </div>
+    <div class="vert-body">
+      <div class="two-col">
+        <div>
+          <div class="label">Environment & day-to-day reality</div>
+          <p style="margin-bottom:8px">The key insight: at the individual school level, the principal or school business manager owns the card program and activity fund management — not the district. Budget is allocated down from district, but day-to-day p-card spend, field trips, supplies, and activity account management is done locally.</p>
+          <p>These folks are non-finance leaders managing financial tools. Complexity is low but visibility is zero. Receipts are lost. Cards are misused. Nobody knows where activity funds stand until it's too late.</p>
+        </div>
+        <div>
+          <div class="label">Titles & how Ramp solves</div>
+          <h3>Principal / School Business Manager</h3>
+          <p>Not a finance person. Needs something dead-simple. Cares about not getting in trouble for a missing receipt or a misused card. Wants visibility without complexity.</p>
+          <div class="tag-row"><span class="product-tag">Cards</span><span class="product-tag">Expense Mgmt</span></div>
+          <div class="solve"><div class="solve-dot"></div><p>Cards with built-in controls — even non-finance staff can't accidentally overspend or buy the wrong thing.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>SMS receipt capture — no app, no login, just text a photo. Simple enough for anyone.</p></div>
+          <div class="solve"><div class="solve-dot"></div><p>Principal gets real-time view of every transaction across all cardholders — no monthly statement surprise.</p></div>
+          <p style="margin-top:8px;font-size:12px;color:var(--color-text-secondary)">Note: TAM is massive but deals are small. Best when multiple schools are managed centrally or you find a district pushing decisions to school level.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="prompts" class="section">
+  <h1>First-Touch Copy Prompts</h1>
+  <p class="subtitle">Pick a scenario, fill in the highlighted fields, drop into any LLM. All prompts are first-touch only.</p>
+
+  <div id="scenario-picker">
+    <div class="scenario-grid">
+      <div class="scenario-card" onclick="openPrompt('cold')">
+        <div class="scenario-title">Cold outreach</div>
+        <div class="scenario-desc">No prior contact. Pure prospecting email or LinkedIn note to a new name.</div>
+      </div>
+      <div class="scenario-card" onclick="openPrompt('trigger')">
+        <div class="scenario-title">Trigger event</div>
+        <div class="scenario-desc">Recent audit finding, news story, budget announcement, or leadership change at the org.</div>
+      </div>
+      <div class="scenario-card" onclick="openPrompt('newhire')">
+        <div class="scenario-title">New hire / new leader</div>
+        <div class="scenario-desc">Target just started in their role. Great window — they're evaluating everything.</div>
+      </div>
+      <div class="scenario-card" onclick="openPrompt('closedlost')">
+        <div class="scenario-title">Closed lost re-engage</div>
+        <div class="scenario-desc">Deal went cold or lost. Enough time has passed. New reason to revisit.</div>
+      </div>
+      <div class="scenario-card" onclick="openPrompt('champion')">
+        <div class="scenario-title">Champion moved orgs</div>
+        <div class="scenario-desc">Someone who loved Ramp at a previous org just landed at a new public sector entity.</div>
+      </div>
+      <div class="scenario-card" onclick="openPrompt('inbound')">
+        <div class="scenario-title">Inbound / content engagement</div>
+        <div class="scenario-desc">They downloaded something, attended a webinar, or engaged with pub sec content.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="prompt-cold" class="prompt-area">
+    <div class="back-btn" onclick="closePrompt()">← back to scenarios</div>
+    <div class="prompt-header">
+      <div class="prompt-title">Cold outreach — first touch</div>
+      <button class="copy-btn" onclick="copyPrompt('cold')">Copy prompt</button>
+    </div>
+    <div class="context-note">Best for: prospecting into a new name with no prior relationship. Works as email or LinkedIn DM.</div>
+    <div class="prompt-box" id="pcold">Write a cold first-touch outreach message from a Ramp sales rep to <span class="field">[first name]</span>, who is the <span class="field">[CFO / Finance Director / Controller / Director of Accounting]</span> at <span class="field">[entity name]</span>, a <span class="field">[university / city government / charter school network / public health org / housing authority]</span> in <span class="field">[state/region]</span>.
+
+Format: <span class="field">[email or LinkedIn DM]</span>
+
+The message should:
+- Open with a pain point specific to their vertical and title — do not open with "I" or with a compliment
+- Reference that Ramp is purpose-built for public sector with real-time spend controls and compliance infrastructure (FedRAMP Ready, GovRAMP Ready)
+- Use one stat or proof point: choose the most relevant from — (1) public sector customers saved $94M in 2025, 80% from automated controls that blocked spend before audit; (2) City of Ketchum: 4-person team reclaimed 100+ hours/month, reconciliation down 90%; (3) monthly reconciliation cut from hours to 15 minutes
+- Single CTA: request a 20-minute exploratory call — no pressure, just see if there's a fit
+- Tone: peer-to-peer, direct, not salesy — this person is overworked and skeptical of vendor outreach
+- If email: subject line focused on their pain, not on Ramp; body under 150 words
+- If LinkedIn DM: under 300 characters, no pitch, just open the door
+
+Do NOT mention procurement — that Ramp module is not available for public sector.
+
+Additional context about this prospect: <span class="field">[any known info: current tool, card program size, recent news, org size, known pain points]</span></div>
+  </div>
+
+  <div id="prompt-trigger" class="prompt-area">
+    <div class="back-btn" onclick="closePrompt()">← back to scenarios</div>
+    <div class="prompt-header">
+      <div class="prompt-title">Trigger event — first touch</div>
+      <button class="copy-btn" onclick="copyPrompt('trigger')">Copy prompt</button>
+    </div>
+    <div class="context-note">Best for: recent audit finding, public records request revealing p-card issues, budget news, leadership change, or a news story about spend issues at the org.</div>
+    <div class="prompt-box" id="ptrigger">Write a first-touch outreach email from a Ramp sales rep to <span class="field">[first name]</span>, <span class="field">[title]</span> at <span class="field">[entity name]</span>, a <span class="field">[vertical]</span>.
+
+The trigger event: <span class="field">[describe what happened — e.g., "their city's p-card program was flagged in a recent audit for missing documentation and weak controls" / "they just announced a new budget with a finance modernization initiative" / "a news story surfaced about questionable card spending in their department"]</span>
+
+The message should:
+- Reference the specific trigger without being tone-deaf or opportunistic — acknowledge the challenge they're navigating
+- Position Ramp as the infrastructure that prevents this category of problem — controls at the point of purchase, not after the fact
+- Mention FedRAMP Ready / GovRAMP Ready compliance credibility briefly
+- One supporting stat: 80% of the $94M saved by public sector Ramp customers came from automated controls that caught spend before it became an audit finding
+- CTA: 20-minute call, framed as "worth a quick conversation given what you're dealing with"
+- Tone: empathetic and credible, not ambulance-chasing — treat them as a peer navigating a hard situation
+- Under 175 words
+
+Do NOT mention procurement.
+
+Additional context: <span class="field">[anything else known about the contact or org]</span></div>
+  </div>
+
+  <div id="prompt-newhire" class="prompt-area">
+    <div class="back-btn" onclick="closePrompt()">← back to scenarios</div>
+    <div class="prompt-header">
+      <div class="prompt-title">New hire / new leader — first touch</div>
+      <button class="copy-btn" onclick="copyPrompt('newhire')">Copy prompt</button>
+    </div>
+    <div class="context-note">Best for: a CFO, Finance Director, or Controller who just started — typically within their first 90 days. They're evaluating the current stack and have cover to make changes.</div>
+    <div class="prompt-box" id="pnewhire">Write a first-touch outreach email from a Ramp sales rep to <span class="field">[first name]</span>, who recently became the <span class="field">[title]</span> at <span class="field">[entity name]</span>, a <span class="field">[vertical]</span>.
+
+They started approximately <span class="field">[X weeks/months ago]</span>.
+
+The message should:
+- Acknowledge the new role briefly — 1 sentence max, make it feel human not formulaic
+- Frame the outreach around the idea that new finance leaders often inherit manual, fragmented spend management processes — and the first 90 days is the best window to evaluate and change them
+- Mention Ramp's public sector platform: cards, expense management, AP automation, and real-time compliance — built for public finance
+- Use one proof point: City of Ketchum's finance team reclaimed 100+ hours/month after switching, or public sector orgs saved $94M in 2025
+- CTA: 20-minute call to see if what they inherited is worth modernizing
+- Tone: respectful of their time, peer-level, no fanfare
+- Under 150 words
+
+Do NOT mention procurement.
+
+Additional context: <span class="field">[what you know about the org's current setup, any known pain, size of the card program, ERP in use]</span></div>
+  </div>
+
+  <div id="prompt-closedlost" class="prompt-area">
+    <div class="back-btn" onclick="closePrompt()">← back to scenarios</div>
+    <div class="prompt-header">
+      <div class="prompt-title">Closed lost re-engage — first touch back</div>
+      <button class="copy-btn" onclick="copyPrompt('closedlost')">Copy prompt</button>
+    </div>
+    <div class="context-note">Best for: a deal that went cold or was lost 6–18 months ago. Don't reference the loss directly — re-engage with a new angle.</div>
+    <div class="prompt-box" id="pclosedlost">Write a re-engagement email from a Ramp sales rep to <span class="field">[first name]</span>, <span class="field">[title]</span> at <span class="field">[entity name]</span>, a <span class="field">[vertical]</span>. We previously had conversations with them but it didn't move forward.
+
+Why it didn't close (for context, do not reference this directly in the email): <span class="field">[e.g., budget timing, went with existing bank card program, procurement process stalled, no internal champion, not a priority at the time]</span>
+
+The email should:
+- Not reference the previous conversation or the loss — treat this as a warm re-introduction
+- Lead with something new: either a new Ramp capability, a relevant public sector customer win, or Ramp's new distribution through NASPO/OMNIA cooperative contracts (which removes procurement friction)
+- Frame the re-engage around what's likely changed for them — budgets tighter, audit scrutiny higher, teams leaner
+- Use one proof point from 2025: public sector customers saved $94M, 213,000 hours recaptured; or City of Ketchum 100+ hours/month
+- CTA: low-pressure — "worth a quick call to see if anything has changed on your end"
+- Tone: confident but not presumptuous, keep it short
+- Under 140 words
+
+Do NOT mention procurement.
+
+Additional context: <span class="field">[when the deal was, what they said at the time, any known changes since — new leadership, news, budget cycle]</span></div>
+  </div>
+
+  <div id="prompt-champion" class="prompt-area">
+    <div class="back-btn" onclick="closePrompt()">← back to scenarios</div>
+    <div class="prompt-header">
+      <div class="prompt-title">Champion moved orgs — first touch at new org</div>
+      <button class="copy-btn" onclick="copyPrompt('champion')">Copy prompt</button>
+    </div>
+    <div class="context-note">Best for: someone who used or loved Ramp at a previous org and just landed somewhere new. Warmest possible first touch — they already know the product.</div>
+    <div class="prompt-box" id="pchampion">Write a first-touch outreach email from a Ramp sales rep to <span class="field">[first name]</span>, who previously <span class="field">[used Ramp / was involved in evaluating Ramp / was a champion for Ramp]</span> at <span class="field">[previous org name]</span> and recently joined <span class="field">[new entity name]</span> as <span class="field">[new title]</span>. The new org is a <span class="field">[vertical]</span>.
+
+The message should:
+- Open by referencing their previous experience with Ramp — make it personal and specific, not generic
+- Acknowledge they're in a new seat and likely seeing familiar problems in a new environment
+- Frame the message around bringing what they already know works to the new org — skipping the evaluation process they've already done
+- Mention Ramp's public sector platform specifically: FedRAMP Ready, NASPO/OMNIA contract vehicles for easy procurement, built for government and education finance teams
+- CTA: short call to reconnect and see what the new environment looks like
+- Tone: warm, familiar — this is a relationship, not a cold pitch
+- Under 130 words
+
+Do NOT mention procurement module — not available for public sector.
+
+Additional context: <span class="field">[what their experience was like at the previous org, anything you know about the new org's current setup]</span></div>
+  </div>
+
+  <div id="prompt-inbound" class="prompt-area">
+    <div class="back-btn" onclick="closePrompt()">← back to scenarios</div>
+    <div class="prompt-header">
+      <div class="prompt-title">Inbound / content engagement — first touch</div>
+      <button class="copy-btn" onclick="copyPrompt('inbound')">Copy prompt</button>
+    </div>
+    <div class="context-note">Best for: someone who downloaded pub sec content, attended a webinar, visited ramp.com/government, or engaged with a Ramp post. They raised their hand — don't blow it with a generic pitch.</div>
+    <div class="prompt-box" id="pinbound">Write a first-touch follow-up email from a Ramp sales rep to <span class="field">[first name]</span>, <span class="field">[title]</span> at <span class="field">[entity name]</span>, a <span class="field">[vertical]</span>.
+
+What they engaged with: <span class="field">[e.g., "downloaded the Ramp for Public Sector guide" / "attended the government spend management webinar" / "visited ramp.com/government multiple times this week"]</span>
+
+The message should:
+- Open by acknowledging the specific thing they engaged with — briefly, not in a surveillance-y way
+- Connect what they engaged with to a specific pain point relevant to their title and vertical
+- Add one piece of new value they didn't get from the content — a relevant customer story, a stat, or a specific capability worth knowing about
+- CTA: 20-minute call to go deeper on what they were looking at — frame it as continuing the conversation, not starting a sales process
+- Tone: helpful and timely, not pushy — they showed interest, you're following up, keep it easy
+- Under 140 words
+
+Do NOT mention procurement.
+
+Additional context: <span class="field">[anything known about the contact, their org, or what specifically prompted the engagement]</span></div>
+  </div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+function openPrompt(id){
+  document.getElementById('scenario-picker').style.display='none';
+  document.querySelectorAll('.prompt-area').forEach(p=>p.classList.remove('active'));
+  document.getElementById('prompt-'+id).classList.add('active');
+}
+function closePrompt(){
+  document.querySelectorAll('.prompt-area').forEach(p=>p.classList.remove('active'));
+  document.getElementById('scenario-picker').style.display='block';
+}
+function copyPrompt(id){
+  const el=document.getElementById('p'+id);
+  const text=el.innerText||el.textContent;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btns=document.querySelectorAll('#prompt-'+id+' .copy-btn');
+    btns.forEach(b=>{b.textContent='Copied!';setTimeout(()=>b.textContent='Copy prompt',2000)});
+  });
+}
+</script>
